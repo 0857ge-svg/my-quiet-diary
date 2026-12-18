@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<title>日常 · A quiet diary</title>
+<style>
+:root{--bg:#f7f7f5;--paper:#fff;--ink:#20211f;--muted:#8b8c87;--line:#e8e8e4;--soft:#f0f0ed;--accent:#262724;--danger:#a34c4c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:34px 28px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-size:21px;letter-spacing:.16em;font-weight:600}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.24em;margin-top:7px;font-weight:400}.header-right{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 14px;color:var(--ink);font-size:12px}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px}.calendar-panel{padding:22px}.monthbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.monthbar h2{font-size:17px;font-weight:550;margin:0;letter-spacing:.04em}.iconbtn{border:0;background:var(--soft);width:32px;height:32px;border-radius:50%;font-size:18px;color:#555}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.week{color:var(--muted);font-size:11px;margin-bottom:10px}.days{row-gap:7px}.day{height:39px;border:0;background:transparent;border-radius:50%;position:relative;color:#454640;font-size:13px}.day.out{color:#c6c7c2}.day.today{outline:1px solid #b8b9b2}.day.selected{background:#242521;color:#fff}.day.has:after{content:"";position:absolute;width:4px;height:4px;background:#8a8b84;border-radius:50%;bottom:3px;left:calc(50% - 2px)}.day.selected.has:after{background:white}.calendar-foot{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
+.editor{padding:26px;min-height:570px}.date-heading{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:19px;margin-bottom:20px}.date-heading h1{font-size:21px;font-weight:550;margin:0}.date-heading p{font-size:11px;color:var(--muted);margin:7px 0 0}.editor-actions{display:flex;gap:8px}.subtle{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 11px;font-size:11px;color:#555}.subtle.danger{color:var(--danger)}.upload{border:1px dashed #d8d9d3;background:#fbfbfa;border-radius:12px;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--muted);margin-bottom:17px;padding:16px}.upload strong{display:block;color:#555;font-size:13px;font-weight:500;margin-bottom:6px}.upload span{font-size:11px}.upload input{display:none}.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px;margin-bottom:18px}.photo{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--soft)}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;right:6px;top:6px;border:0;background:#ffffffdf;border-radius:50%;width:25px;height:25px}.caption{font-size:10px;color:var(--muted);margin:0 0 8px}.title-input{width:100%;border:0;border-bottom:1px solid var(--line);padding:12px 2px;margin-bottom:12px;outline:none;font-size:16px;background:transparent}.title-input::placeholder,textarea::placeholder{color:#b7b8b2}.entry{width:100%;min-height:230px;resize:vertical;border:0;outline:none;background:transparent;font-size:14px;line-height:2;color:#373833}.savebar{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:17px;margin-top:12px}.save{background:#242521;color:white;border:0;border-radius:8px;padding:11px 22px;font-size:12px}.status{font-size:11px;color:var(--muted)}.below{margin-top:20px;padding:18px 22px}.below h3{font-size:12px;font-weight:550;margin:0 0 13px}.recent{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.thumb{width:46px;height:46px;border-radius:7px;background:var(--soft);object-fit:cover}.recent strong{display:block;font-size:12px;font-weight:500}.recent span{font-size:10px;color:var(--muted);display:block;margin-top:5px}.empty{color:var(--muted);font-size:11px;padding:12px 0}.overlay{position:fixed;inset:0;background:#17181566;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.dialog{background:white;border-radius:16px;padding:25px;width:min(440px,100%);max-height:90vh;overflow:auto}.dialog h2{font-size:18px;margin:0 0 8px}.dialog p{font-size:12px;color:var(--muted);line-height:1.7}.field{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;margin:7px 0 12px;outline:none;font-size:13px}.dialog .save{width:100%;margin-top:8px}.linkbtn{border:0;background:none;text-decoration:underline;color:#666;font-size:11px;margin-top:12px}.guide{white-space:pre-wrap;background:#f7f7f5;padding:12px;border-radius:8px;font:11px/1.6 ui-monospace,monospace;overflow:auto}.hidden{display:none!important}
+@media(max-width:800px){.shell{padding:22px 14px 40px}.layout{grid-template-columns:1fr}.calendar-panel{padding:17px}.editor{padding:19px;min-height:500px}.date-heading h1{font-size:18px}.brand{font-size:18px}.header-right .pill{padding:8px 10px}}
+</style>
+<!-- 同步加载 SDK：确保下面的日记脚本执行前，Supabase 已经准备好 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand">日常 <small>A QUIET DIARY · 私人日记</small></div>
+  <div class="header-right"><button class="pill" id="accountBtn">登录 / 注册</button><button class="pill" id="setupBtn">设置</button></div>
+</header>
+<div class="layout">
+  <aside>
+    <section class="panel calendar-panel">
+      <div class="monthbar"><button class="iconbtn" id="prev">‹</button><h2 id="monthLabel"></h2><button class="iconbtn" id="next">›</button></div>
+      <div class="week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div class="days" id="days"></div>
+      <div class="calendar-foot"><span>● 有记录的日子</span><span id="entryCount">0 篇日记</span></div>
+    </section>
+    <section class="panel below"><h3>最近的日记</h3><div id="recent"><div class="empty">登录并保存日记后，这里会出现你的记录。</div></div></section>
+  </aside>
+  <main class="panel editor">
+    <div class="date-heading"><div><h1 id="dateTitle"></h1><p id="dateSub">给今天留下一点记录。</p></div><div class="editor-actions"><button class="subtle danger" id="deleteBtn">删除</button></div></div>
+    <label class="upload" for="photoInput"><div><strong>＋ 添加照片</strong><span>支持 JPG、PNG、WEBP，可多选</span></div><input id="photoInput" type="file" accept="image/*" multiple></label>
+    <div class="photos" id="photos"></div>
+    <input class="title-input" id="entryTitle" maxlength="100" placeholder="给今天起个标题（选填）">
+    <textarea class="entry" id="entryText" placeholder="写下今天发生的事、遇见的人，或者此刻的心情……"></textarea>
+    <div class="savebar"><span class="status" id="saveStatus">登录后即可将日记保存到云端</span><button class="save" id="saveBtn">保存日记</button></div>
+  </main>
+</div>
+</div>
+
+<div class="overlay" id="authOverlay"><div class="dialog">
+<h2>欢迎回来</h2><p>登录你的私人日记账号。首次使用可直接注册。</p>
+<input class="field" id="email" type="email" placeholder="邮箱地址" autocomplete="email"><input class="field" id="password" type="password" placeholder="密码（至少 6 位）" autocomplete="current-password">
+<button class="save" id="authSubmit">登录 / 注册</button><button class="linkbtn" id="authClose">暂不登录</button><p id="authMsg" aria-live="polite"></p>
+</div></div>
+<div class="overlay" id="setupOverlay"><div class="dialog">
+<h2>连接云端日记</h2><p>这里填写 Supabase 项目地址和 Publishable / anon key。不要填写 service_role 密钥。</p>
+<label class="caption">Project URL</label><input class="field" id="supabaseUrl" placeholder="https://xxxx.supabase.co">
+<label class="caption">Publishable / anon key</label><input class="field" id="supabaseKey" placeholder="sb_publishable_... 或旧版 anon key">
+<button class="save" id="connectBtn">保存连接设置</button><button class="linkbtn" id="setupClose">关闭</button><div id="setupMsg" aria-live="polite"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<p><b>首次配置还需要在 Supabase 执行以下 SQL：</b></p>
+<pre class="guide">create table if not exists public.diary_entries (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  entry_date date not null,
+  title text default '',
+  body text default '',
+  photos jsonb default '[]'::jsonb,
+  updated_at timestamptz default now(),
+  unique(user_id, entry_date)
+);
+alter table public.diary_entries enable row level security;
+create policy "private diary access" on public.diary_entries
+for all to authenticated
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);
+
+insert into storage.buckets (id, name, public)
+values ('diary-photos', 'diary-photos', false)
+on conflict (id) do nothing;
+
+create policy "private photo access" on storage.objects
+for all to authenticated
+using (bucket_id = 'diary-photos' and (storage.foldername(name))[1] = auth.uid()::text)
+with check (bucket_id = 'diary-photos' and (storage.foldername(name))[1] = auth.uid()::text);</pre>
+<p>执行位置：Supabase → SQL Editor → New query → 粘贴并 Run。日记表和照片存储桶会按账号隔离。</p>
+</div></div>
+
+<div id="runtimeNotice" style="display:none;margin:12px auto;max-width:900px;padding:10px 14px;border:1px solid #d8b8a8;border-radius:9px;background:#fff8f4;color:#7b4030;font:12px/1.6 sans-serif"></div>
+<script>
+(function(){
+  window.addEventListener('error', function(event){
+    var box = document.getElementById('runtimeNotice');
+    if(box){box.style.display='block';box.textContent='网页脚本遇到问题：'+(event.message||'未知错误')+'。请把这段提示截图发给我。';}
+  });
+  window.addEventListener('unhandledrejection', function(event){
+    var box=document.getElementById('runtimeNotice');
+    if(box){box.style.display='block';box.textContent='网页请求遇到问题：'+((event.reason&&event.reason.message)||String(event.reason)||'未知错误')+'。';}
+  });
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let diaryClient=null,user=null,selected=new Date(),entries={},pendingPhotos=[],existingPhotos=[];
+const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const monthNames=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+function showOverlay(id,show=true){$(id).style.display=show?'flex':'none'}
+function setRuntimeError(message){
+ const box=$('runtimeNotice');if(box){box.style.display='block';box.textContent=message;}
+}
+function refreshAccount(){
+ $('accountBtn').textContent=user?(user.email.split('@')[0]+' · 退出'):'登录 / 注册';
+ $('saveStatus').textContent=user?'已连接云端 · 仅自己可见':'登录后即可将日记保存到云端';
+}
+async function connect(){
+ const url=localStorage.getItem('diary_supabase_url'),key=localStorage.getItem('diary_supabase_key');
+ if(!url||!key){diaryClient=null;refreshAccount();return false;}
+ if(!window.supabase||typeof window.supabase.createClient!=='function'){
+   setRuntimeError('Supabase 云端组件没有加载成功。请检查网络后刷新页面。');return false;
+ }
+ try{
+   if(!diaryClient)diaryClient=window.supabase.createClient(url,key);
+   const {data,error}=await diaryClient.auth.getSession();
+   if(error)throw error;
+   user=data.session?.user||null;refreshAccount();
+   if(user)await loadEntries();
+   $('setupMsg').textContent='连接成功！'+(user?'已恢复登录状态。':'现在可以登录或注册。');
+   return true;
+ }catch(err){
+   diaryClient=null;user=null;refreshAccount();
+   const msg=err?.message||String(err);
+   $('setupMsg').textContent='连接失败：'+msg;
+   $('saveStatus').textContent='云端连接失败：'+msg;
+   return false;
+ }
+}
+function renderCalendar(){
+ $('monthLabel').textContent=`${selected.getFullYear()}年 ${monthNames[selected.getMonth()]}`;
+ const first=new Date(selected.getFullYear(),selected.getMonth(),1),start=(first.getDay()+6)%7;
+ const count=new Date(selected.getFullYear(),selected.getMonth()+1,0).getDate();
+ const today=dateKey(new Date());let out='';
+ for(let i=0;i<42;i++){let n=i-start+1,d=new Date(selected.getFullYear(),selected.getMonth(),n),key=dateKey(d),inMonth=n>0&&n<=count,cls='day'+(!inMonth?' out':'')+(key===dateKey(selected)?' selected':'')+(key===today?' today':'')+(entries[key]?' has':'');
+ out+=`<button class="${cls}" data-date="${key}">${d.getDate()}</button>`}
+ $('days').innerHTML=out;$('days').querySelectorAll('button').forEach(b=>b.onclick=()=>chooseDate(b.dataset.date));
+ $('entryCount').textContent=Object.keys(entries).length+' 篇日记';
+}
+function renderPhotos(){
+ $('photos').innerHTML='';
+ [...existingPhotos,...pendingPhotos].forEach((p,i)=>{let wrap=document.createElement('div');wrap.className='photo';let img=document.createElement('img');img.src=p.preview||p.url||'';let btn=document.createElement('button');btn.textContent='×';btn.title='移除照片';btn.onclick=()=>{if(i<existingPhotos.length)existingPhotos.splice(i,1);else pendingPhotos.splice(i-existingPhotos.length,1);renderPhotos()};wrap.append(img,btn);$('photos').append(wrap)});
+}
+function loadEditor(){
+ const key=dateKey(selected),e=entries[key]||{};$('dateTitle').textContent=`${selected.getFullYear()}年${selected.getMonth()+1}月${selected.getDate()}日`;
+ $('dateSub').textContent=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][selected.getDay()]+' · 给这一天留下一点记录';
+ $('entryTitle').value=e.title||'';$('entryText').value=e.body||'';existingPhotos=(e.photos||[]).map(p=>({...p}));pendingPhotos=[];renderPhotos();$('deleteBtn').classList.toggle('hidden',!entries[key]);
+}
+function chooseDate(key){let [y,m,d]=key.split('-').map(Number);selected=new Date(y,m-1,d);renderCalendar();loadEditor()}
+async function signPhotoUrls(photoList){
+ const result=[];
+ for(const original of (photoList||[])){
+   const p={...original};
+   if(p.path&&diaryClient){
+     const {data,error}=await diaryClient.storage.from('diary-photos').createSignedUrl(p.path,60*60);
+     if(error)throw error;
+     p.url=data.signedUrl;
+   }
+   result.push(p);
+ }
+ return result;
+}
+async function loadEntries(){
+ if(!user||!diaryClient)return;
+ const {data,error}=await diaryClient.from('diary_entries').select('*').order('entry_date',{ascending:false});
+ if(error){$('saveStatus').textContent='读取失败：'+error.message;return}
+ entries={};
+ for(const e of (data||[])){
+   try{entries[e.entry_date]={...e,photos:await signPhotoUrls(e.photos||[])};}
+   catch(photoErr){entries[e.entry_date]={...e,photos:(e.photos||[]).map(p=>({...p,url:''}))};console.warn('照片链接生成失败',photoErr);}
+ }
+ renderCalendar();renderRecent();
+}
+function renderRecent(){
+ const sorted=Object.keys(entries).sort().reverse().slice(0,5);$('recent').innerHTML='';
+ if(!sorted.length){$('recent').innerHTML='<div class="empty">还没有日记，今天可以开始写第一篇。</div>';return}
+ sorted.forEach(k=>{let e=entries[k],row=document.createElement('div');row.className='recent';let img=document.createElement('img');img.className='thumb';img.src=e.photos?.[0]?.url||'';let info=document.createElement('div'),strong=document.createElement('strong'),span=document.createElement('span');strong.textContent=e.title||'未命名日记';span.textContent=k;info.append(strong,span);row.append(img,info);row.onclick=()=>chooseDate(k);$('recent').append(row)});
+}
+$('prev').onclick=()=>{selected=new Date(selected.getFullYear(),selected.getMonth()-1,1);renderCalendar();loadEditor()};
+$('next').onclick=()=>{selected=new Date(selected.getFullYear(),selected.getMonth()+1,1);renderCalendar();loadEditor()};
+$('photoInput').onchange=e=>{[...e.target.files].forEach(file=>{if(!file.type.startsWith('image/'))return;let preview=URL.createObjectURL(file);pendingPhotos.push({file,preview})});renderPhotos();e.target.value=''};
+$('saveBtn').onclick=async()=>{
+ if(!user||!diaryClient){showOverlay('authOverlay');return}
+ $('saveBtn').disabled=true;$('saveStatus').textContent='正在保存…';
+ try{
+  let photos=existingPhotos.map(p=>({path:p.path,url:p.url}));
+  for(const p of pendingPhotos){
+   let ext=(p.file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'')||'jpg';
+   let path=`${user.id}/${dateKey(selected)}/${(window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID():('xxxxxxxxyxxx4xxxyxxxyxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==='x'?r:(r&3|8);return v.toString(16)})))}.${ext}`;
+   const {error:upErr}=await diaryClient.storage.from('diary-photos').upload(path,p.file,{upsert:false,contentType:p.file.type});if(upErr)throw upErr;
+   photos.push({path});
+  }
+  const payload={user_id:user.id,entry_date:dateKey(selected),title:$('entryTitle').value.trim(),body:$('entryText').value,photos,updated_at:new Date().toISOString()};
+  const {error}=await diaryClient.from('diary_entries').upsert(payload,{onConflict:'user_id,entry_date'});if(error)throw error;
+  pendingPhotos.forEach(p=>URL.revokeObjectURL(p.preview));pendingPhotos=[];
+  await loadEntries();loadEditor();$('saveStatus').textContent='已保存 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+ }catch(err){$('saveStatus').textContent='保存失败：'+(err.message||err)}
+ $('saveBtn').disabled=false;
+};
+$('deleteBtn').onclick=async()=>{if(!user||!diaryClient)return;let key=dateKey(selected),e=entries[key];if(!e||!confirm('确定删除这一天的日记吗？'))return;
+ try{for(const p of e.photos||[])if(p.path){const {error:removeErr}=await diaryClient.storage.from('diary-photos').remove([p.path]);if(removeErr)throw removeErr;}let {error}=await diaryClient.from('diary_entries').delete().eq('entry_date',key).eq('user_id',user.id);if(error)throw error;delete entries[key];renderCalendar();renderRecent();loadEditor();$('saveStatus').textContent='日记已删除'}catch(err){$('saveStatus').textContent='删除失败：'+err.message}
+};
+$('accountBtn').onclick=async()=>{
+ if(user&&diaryClient){try{const {error}=await diaryClient.auth.signOut();if(error)throw error;user=null;entries={};refreshAccount();renderCalendar();renderRecent();loadEditor();}catch(err){$('saveStatus').textContent='退出失败：'+(err.message||err)}}
+ else showOverlay('authOverlay');
+};
+$('authClose').onclick=()=>showOverlay('authOverlay',false);$('setupClose').onclick=()=>showOverlay('setupOverlay',false);
+$('setupBtn').onclick=()=>{ $('supabaseUrl').value=localStorage.getItem('diary_supabase_url')||'';$('supabaseKey').value=localStorage.getItem('diary_supabase_key')||'';showOverlay('setupOverlay')};
+$('connectBtn').onclick=async()=>{
+ let u=$('supabaseUrl').value.trim(),k=$('supabaseKey').value.trim();
+ if(!/^https:\/\/[a-zA-Z0-9.-]+\.supabase\.co\/?$/.test(u)||!k){$('setupMsg').textContent='请检查 Project URL 和 Publishable / anon key。';return}
+ localStorage.setItem('diary_supabase_url',u.replace(/\/$/,''));
+ localStorage.setItem('diary_supabase_key',k);
+ $('connectBtn').disabled=true;$('setupMsg').textContent='正在验证云端连接…';
+ const ok=await connect();$('connectBtn').disabled=false;
+ if(ok)setTimeout(()=>showOverlay('setupOverlay',false),900);
+};
+$('authSubmit').onclick=async()=>{
+ if(!diaryClient){$('authMsg').textContent='请先在「设置」中成功连接 Supabase。';return}
+ let email=$('email').value.trim(),password=$('password').value;
+ if(!email||!/^.+@.+\..+$/.test(email)||password.length<6){$('authMsg').textContent='请输入有效邮箱和至少 6 位密码。';return}
+ $('authSubmit').disabled=true;$('authMsg').textContent='正在处理…';
+ try{
+   let {data,error}=await diaryClient.auth.signInWithPassword({email,password});
+   if(error&&/invalid login credentials|invalid login/i.test(error.message)){
+     const result=await diaryClient.auth.signUp({email,password});
+     if(result.error)throw result.error;
+     if(!result.data.session){$('authMsg').textContent='注册申请已提交！请到邮箱点击确认链接，再回来登录。';return;}
+     data=result.data;error=null;
+   }
+   if(error)throw error;
+   if(data?.user){user=data.user;showOverlay('authOverlay',false);refreshAccount();await loadEntries();loadEditor();}
+ }catch(err){
+   $('authMsg').textContent='操作失败：'+(err.message||String(err));
+ }finally{$('authSubmit').disabled=false;}
+};
+renderCalendar();loadEditor();renderRecent();
+connect().catch(err=>setRuntimeError('云端初始化失败：'+(err.message||String(err))));
+</script>
+</body>
+</html>
